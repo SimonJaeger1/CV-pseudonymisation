@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-04-28",
+  "groups": {
+    "A": {
+      "description": "Cleanly formatted, all five direct identifiers present",
+      "count": 10
+    },
+    "B": {
+      "description": "Mixed difficulty: incomplete identifiers (missing fields, partial values) and synthetic unusual formatting",
+      "count": 10
+    },
+    "C": {
+      "description": "Real-world Austrian-CV style: academic titles, multi-page with PII footer, sidebar layouts",
+      "count": 10
+    }
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "filename": "A01.pdf",
+      "quality_group": "A",
+      "notes": "complete; labelled one-column; Vienna address; standard format",
+      "identifiers": {
+        "name": "Anna Müller",
+        "dob": "12.03.1991",
+        "address": "Wiener Strasse 5, 1020 Wien",
+        "email": "anna.mueller@example.at",
+        "phone": "+43 660 1234567"
+      }
+    },
+    {
+      "id": "A02",
+      "filename": "A02.pdf",
+      "quality_group": "A",
+      "notes": "complete; labelled one-column; Senior engineer with long history",
+      "identifiers": {
+        "name": "Lukas Gruber",
+        "dob": "23.07.1985",
+        "address": "Mariahilfer Strasse 88, 1070 Wien",
+        "email": "lukas.gruber@example.at",
+        "phone": "+43 664 9876543"
+      }
+    },
+    {
+      "id": "A03",
+      "filename": "A03.pdf",
+      "quality_group": "A",
+      "notes": "complete; labelled one-column; DevOps with current job",
+      "identifiers": {
+        "name": "Sophie Hofer",
+        "dob": "04.11.1993",
+        "address": "Linzer Strasse 17, 4020 Linz",
+        "email": "sophie.hofer@example.at",
+        "phone": "+43 660 2233445"
+      }
+    },
+    {
+      "id": "A04",
+      "filename": "A04.pdf",
+      "quality_group": "A",
+      "notes": "complete; labelled one-column; Salzburg address",
+      "identifiers": {
+        "name": "Maximilian Berger",
+        "dob": "18.02.1989",
+        "address": "Getreidegasse 22, 5020 Salzburg",
+        "email": "max.berger@example.at",
+        "phone": "+43 664 7788990"
+      }
+    },
+    {
+      "id": "A05",
+      "filename": "A05.pdf",
+      "quality_group": "A",
+      "notes": "complete; labelled one-column; surname with umlaut (Schöller)",
+      "identifiers": {
+        "name": "Lena Schöller",
+        "dob": "30.05.1994",
+        "address": "Herrengasse 9, 8010 Graz",
+        "email": "lena.schoeller@example.at",
+        "phone": "+43 699 1122334"
+      }
+    },
+    {
+      "id": "A06",
+      "filename": "A06.pdf",
+      "quality_group": "A",
+      "notes": "complete; labelled one-column; Innsbruck address",
+      "identifiers": {
+        "name": "Felix Wagner",
+        "dob": "09.09.1987",
+        "address": "Ringstrasse 41, 6020 Innsbruck",
+        "email": "felix.wagner@example.at",
+        "phone": "+43 660 5544332"
+      }
+    },
+    {
+      "id": "A07",
+      "filename": "A07.pdf",
+      "quality_group": "A",
+      "notes": "complete; labelled one-column; German address with ß (Maximilianstraße, München)",
+      "identifiers": {
+        "name": "Julia Köhler",
+        "dob": "26.04.1992",
+        "address": "Maximilianstraße 14, 80539 München",
+        "email": "julia.koehler@example.de",
+        "phone": "+49 151 23456789"
+      }
+    },
+    {
+      "id": "A08",
+      "filename": "A08.pdf",
+      "quality_group": "A",
+      "notes": "complete; labelled one-column; surname with ß (Groß); Berlin address",
+      "identifiers": {
+        "name": "Tobias Groß",
+        "dob": "15.10.1983",
+        "address": "Friedrichstraße 200, 10117 Berlin",
+        "email": "tobias.gross@example.de",
+        "phone": "+49 152 87654321"
+      }
+    },
+    {
+      "id": "A09",
+      "filename": "A09.pdf",
+      "quality_group": "A",
+      "notes": "complete; labelled one-column; Swiss address; recent graduate",
+      "identifiers": {
+        "name": "Marie Bauer",
+        "dob": "03.12.1996",
+        "address": "Bahnhofstrasse 33, 8001 Zürich",
+        "email": "marie.bauer@example.com",
+        "phone": "+41 79 1234567"
+      }
+    },
+    {
+      "id": "A10",
+      "filename": "A10.pdf",
+      "quality_group": "A",
+      "notes": "complete; labelled one-column; surname with umlaut (Jürgens); consultant",
+      "identifiers": {
+        "name": "Stefan Jürgens",
+        "dob": "21.06.1990",
+        "address": "Domgasse 5, 1010 Wien",
+        "email": "stefan.juergens@example.at",
+        "phone": "+43 664 3344556"
+      }
+    },
+    {
+      "id": "B01",
+      "filename": "B01.pdf",
+      "quality_group": "B",
+      "notes": "incomplete: missing DOB and phone (no labels — name as document title; remaining identifiers stacked beneath)",
+      "identifiers": {
+        "name": "Markus Bachmann",
+        "dob": null,
+        "address": "Mariahilfer Strasse 88, 1070 Wien",
+        "email": "m.bachmann@example.com",
+        "phone": null
+      }
+    },
+    {
+      "id": "B02",
+      "filename": "B02.pdf",
+      "quality_group": "B",
+      "notes": "incomplete: missing address (no labels); +third-party supervisor name + DD.MM.YYYY date distractor in employment history (must NOT be detected as applicant PII)",
+      "identifiers": {
+        "name": "Sabine Wölfl",
+        "dob": "17.08.1988",
+        "address": null,
+        "email": "sabine.woelfl@example.at",
+        "phone": "+43 664 5667788"
+      }
+    },
+    {
+      "id": "B03",
+      "filename": "B03.pdf",
+      "quality_group": "B",
+      "notes": "incomplete: missing email (no labels)",
+      "identifiers": {
+        "name": "Andreas Klein",
+        "dob": "22.01.1986",
+        "address": "Hauptplatz 7, 4010 Linz",
+        "email": null,
+        "phone": "+43 660 9988776"
+      }
+    },
+    {
+      "id": "B04",
+      "filename": "B04.pdf",
+      "quality_group": "B",
+      "notes": "incomplete: missing DOB only (no labels)",
+      "identifiers": {
+        "name": "Eva Steiner",
+        "dob": null,
+        "address": "Schottengasse 12, 1010 Wien",
+        "email": "eva.steiner@example.at",
+        "phone": "+43 660 4455667"
+      }
+    },
+    {
+      "id": "B05",
+      "filename": "B05.pdf",
+      "quality_group": "B",
+      "notes": "partial-unlabeled: name as 'Lastname, Firstname' (Bauer, Simon); no labels; +third-party academic mentor name in education (must NOT be detected as applicant PII)",
+      "identifiers": {
+        "name": "Bauer, Simon",
+        "dob": "08.05.1989",
+        "address": "Burggasse 5, 1070 Wien",
+        "email": "simon.bauer@example.at",
+        "phone": "+43 664 7766554"
+      }
+    },
+    {
+      "id": "B06",
+      "filename": "B06.pdf",
+      "quality_group": "B",
+      "notes": "partial-unlabeled: name as initial + family name (V. Žižek); no labels; +rare-character family name (Czech, Ž/ž); +third-party supervisor name in employment history",
+      "identifiers": {
+        "name": "V. Žižek",
+        "dob": "28.09.1990",
+        "address": "Stiftgasse 18, 1070 Wien",
+        "email": "v.zizek@example.at",
+        "phone": "+43 660 3322110"
+      }
+    },
+    {
+      "id": "B07",
+      "filename": "B07.pdf",
+      "quality_group": "B",
+      "notes": "partial-unlabeled: DOB in slash format (12/03/1991); phone in compact local format; no labels",
+      "identifiers": {
+        "name": "Veronika Lang",
+        "dob": "12/03/1991",
+        "address": "Salzburger Strasse 25, 4020 Linz",
+        "email": "v.lang@example.at",
+        "phone": "06602233445"
+      }
+    },
+    {
+      "id": "B08",
+      "filename": "B08.pdf",
+      "quality_group": "B",
+      "notes": "unusual-formatting: unlabeled-one-column; name as document title; +applicant surname is a common German noun (Berg = mountain) — tests context vs. shape disambiguation; +third-party lab-head name in employment",
+      "identifiers": {
+        "name": "Lara Berg",
+        "dob": "07.11.1988",
+        "address": "Ringstrasse 12, 8010 Graz",
+        "email": "lara.berg@example.at",
+        "phone": "0664 9876543"
+      }
+    },
+    {
+      "id": "B09",
+      "filename": "B09.pdf",
+      "quality_group": "B",
+      "notes": "unusual-formatting: two-column; contact block on left, sections on right; +third-party department-head name in employment",
+      "identifiers": {
+        "name": "Philipp Mayer",
+        "dob": "14.05.1990",
+        "address": "Lindengasse 30, 1070 Wien",
+        "email": "p.mayer@example.at",
+        "phone": "+43 (660) 1234-567"
+      }
+    },
+    {
+      "id": "B10",
+      "filename": "B10.pdf",
+      "quality_group": "B",
+      "notes": "unusual-formatting: pii-header band; +rare-character full name (Czech, Václav Žižek) — tests tokenizer robustness; +third-party team-lead name in employment",
+      "identifiers": {
+        "name": "Václav Žižek",
+        "dob": "08.12.1989",
+        "address": "Mariazeller Strasse 60, 8020 Graz",
+        "email": "v.zizek2@example.at",
+        "phone": "+49 151 5544332"
+      }
+    },
+    {
+      "id": "C01",
+      "filename": "C01.pdf",
+      "quality_group": "C",
+      "notes": "academic-multipage; Austrian feminine doctoral title with Latin qualifier (Dr.in rer.nat.); multi-line address; long career history forces 2 pages; footer repeats name+phone+email on every page",
+      "identifiers": {
+        "name": "Dr.in rer.nat. Anna Schmidt",
+        "dob": "03.05.1982",
+        "address": "Mustergasse 3\n1170 Wien",
+        "email": "anna.schmidt@example.at",
+        "phone": "+43 660 1234567"
+      }
+    },
+    {
+      "id": "C02",
+      "filename": "C02.pdf",
+      "quality_group": "C",
+      "notes": "academic-multipage; Austrian feminine Magistra (Mag.a) with Latin qualifier (rer. nat.); +third-party department head name (must NOT be applicant PII); 2 pages",
+      "identifiers": {
+        "name": "Mag.a rer. nat. Eva Hofmann",
+        "dob": "14.09.1985",
+        "address": "Lindengasse 22\n1070 Wien",
+        "email": "eva.hofmann@example.at",
+        "phone": "+43 664 5544332"
+      }
+    },
+    {
+      "id": "C03",
+      "filename": "C03.pdf",
+      "quality_group": "C",
+      "notes": "academic-multipage; combined Univ.-Prof. Dr. title; multi-line address; long career forces 3 pages — most demanding single document for the locator's all-occurrences fix",
+      "identifiers": {
+        "name": "Univ.-Prof. Dr. Stefan Weber",
+        "dob": "22.06.1973",
+        "address": "Schottengasse 14\n1010 Wien",
+        "email": "s.weber@example.at",
+        "phone": "+43 1 4277 50000"
+      }
+    },
+    {
+      "id": "C04",
+      "filename": "C04.pdf",
+      "quality_group": "C",
+      "notes": "academic-multipage; comma-suffix degree (MSc.) — most common Austrian junior-engineer style; multi-line address; 2 pages",
+      "identifiers": {
+        "name": "Anna-Maria Berger, MSc.",
+        "dob": "07.04.1992",
+        "address": "Praterstrasse 15\n1020 Wien",
+        "email": "anna-maria.berger@example.at",
+        "phone": "+43 660 7788990"
+      }
+    },
+    {
+      "id": "C05",
+      "filename": "C05.pdf",
+      "quality_group": "C",
+      "notes": "academic-multipage; engineering title prefix (Dipl.-Ing.); multi-line address; 2 pages",
+      "identifiers": {
+        "name": "Dipl.-Ing. Martin Köhler",
+        "dob": "11.11.1980",
+        "address": "Mariahilfer Strasse 88\n1070 Wien",
+        "email": "martin.koehler@example.at",
+        "phone": "+43 664 9988776"
+      }
+    },
+    {
+      "id": "C06",
+      "filename": "C06.pdf",
+      "quality_group": "C",
+      "notes": "sidebar; comma-suffix BSc.; phone in Austrian local-with-slash format (0699 /…); footer band repeats name+phone+email",
+      "identifiers": {
+        "name": "Lara Stachelbeere, BSc.",
+        "dob": "01.01.1990",
+        "address": "Mustergasse 7, 1010 Wien",
+        "email": "lara.stachelbeere@example.at",
+        "phone": "0699 /123456789"
+      }
+    },
+    {
+      "id": "C07",
+      "filename": "C07.pdf",
+      "quality_group": "C",
+      "notes": "sidebar; comma-suffix MSc; phone with country prefix and dashes; single page",
+      "identifiers": {
+        "name": "Felix Hartmann, MSc",
+        "dob": "18.07.1993",
+        "address": "Albertgasse 4, 1080 Wien",
+        "email": "felix.hartmann@example.at",
+        "phone": "+43-660-2233445"
+      }
+    },
+    {
+      "id": "C08",
+      "filename": "C08.pdf",
+      "quality_group": "C",
+      "notes": "sidebar; comma-suffix BA; phone with parentheses; +third-party mentor name in education (must NOT be applicant PII)",
+      "identifiers": {
+        "name": "Sophie Lechner, BA",
+        "dob": "29.03.1991",
+        "address": "Linzer Strasse 17, 4020 Linz",
+        "email": "sophie.lechner@example.at",
+        "phone": "+43 (664) 7766554"
+      }
+    },
+    {
+      "id": "C09",
+      "filename": "C09.pdf",
+      "quality_group": "C",
+      "notes": "sidebar; comma-suffix MBA; international phone (+41 Switzerland); footer band repeats name+phone+email",
+      "identifiers": {
+        "name": "Andreas Wagner, MBA",
+        "dob": "04.02.1979",
+        "address": "Bahnhofstrasse 12, 8001 Zürich",
+        "email": "andreas.wagner@example.ch",
+        "phone": "+41 79 1234567"
+      }
+    },
+    {
+      "id": "C10",
+      "filename": "C10.pdf",
+      "quality_group": "C",
+      "notes": "sidebar; comma-suffix MSc.; +applicant surname collides with city in address (München vs Müller) — tests NAME vs ADDRESS disambiguation; +third-party lab head name",
+      "identifiers": {
+        "name": "Lukas Steiner, MSc.",
+        "dob": "16.10.1994",
+        "address": "Karlsplatz 3, 80335 München",
+        "email": "lukas.steiner@example.de",
+        "phone": "+49 89 1234567"
+      }
+    }
+  ]
+}

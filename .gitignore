@@ -1,0 +1,32 @@
+# Local data: encrypted campaign DBs, settings cache, transient temp files.
+data/*
+
+# Synthetic evaluation dataset is a fixed, committed artefact, so override the data/* rule above.
+!data/eval/
+
+# Per-run scorer outputs (timestamped, model-specific). Re-ignore so casual
+# runs don't pollute the working tree; commit individual runs explicitly
+# with `git add -f data/eval/runs/<file>`.
+data/eval/runs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

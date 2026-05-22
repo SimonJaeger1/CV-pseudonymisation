@@ -1,0 +1,43 @@
+[project]
+name = "cv-pseudonymiser"
+version = "0.1.0"
+description = "Prototype that pseudonymises direct identifiers in German tabular PDF CVs. See ../README.md for the full project README."
+requires-python = ">=3.11"
+authors = [{ name = "Simon Jäger" }]
+
+# Iteration 1 keeps deps minimal: the UI shell uses mock services, so heavy
+# crypto/PDF/LLM libraries are deferred to the iteration that actually needs
+# them. Each later iteration will add its own dependency line below with a
+# comment noting which decision (D-XX) it implements.
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.7",
+    "python-multipart>=0.0.9",  # PDF upload (multipart/form-data)
+    # Iteration 2 — persistence.
+    "argon2-cffi>=23.1",
+    "keyring>=25.0",
+    "sqlcipher3>=0.6",   # SQLCipher binding; replaces pysqlcipher3 (no wheel for py3.12 arm64)
+    "cryptography>=43.0",
+    # Iteration 3 — PDF text extraction.
+    "pdfplumber>=0.11",
+    # Iteration 4 — OpenAI-compatible LLM client.
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "reportlab>=4.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+extend-select = ["I", "UP", "B"]
